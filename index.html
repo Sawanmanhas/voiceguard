@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceGuard - AI Brand Voice Compliance Platform</title>
+    <meta name="description" content="Ensure brand consistency across all content with AI-powered voice training, real-time authenticity scoring, and automated corrections.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'navy': '#1a2332',
+                        'electric': '#3b82f6',
+                        'emerald': '#10b981',
+                        'warm-gray': '#6b7280',
+                        'coral': '#ef4444',
+                        'amber': '#f59e0b'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .gradient-mesh {
+            background: linear-gradient(135deg, #1a2332 0%, #2d3748 50%, #1a2332 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gradient-mesh::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+            animation: meshFloat 20s ease-in-out infinite;
+        }
+        
+        @keyframes meshFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+        
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .authenticity-ring {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #10b981 0deg, #10b981 var(--progress, 0deg), #e5e7eb var(--progress, 0deg));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .authenticity-ring::before {
+            content: '';
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            background: white;
+            border-radius: 50%;
+        }
+        
+        .authenticity-score {
+            position: relative;
+            z-index: 1;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a2332;
+        }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .voice-profile {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .voice-profile.active {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.05);
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .typing-cursor {
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #3b82f6;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-morphism">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <img src="resources/voiceguard-logo.png" alt="VoiceGuard" class="w-10 h-10">
+                    <span class="text-xl font-bold text-white">VoiceGuard</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-white hover:text-electric active">Home</a>
+                    <a href="demo.html" class="nav-link text-white hover:text-electric">Demo</a>
+                    <a href="pricing.html" class="nav-link text-white hover:text-electric">Pricing</a>
+                    <a href="about.html" class="nav-link text-white hover:text-electric">About</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="text-white hover:text-electric transition-colors">Login</button>
+                    <a href="demo.html" class="bg-electric hover:bg-blue-600 text-white px-6 py-2 rounded-lg transition-colors">
+                        Try Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-mesh min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="text-white">
+                <h1 class="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                    <span id="typed-text"></span>
+                    <span class="typing-cursor">|</span>
+                </h1>
+                
+                <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+                    Ensure brand consistency across all content with AI-powered voice training, 
+                    real-time authenticity scoring, and automated corrections that protect your brand identity.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                    <a href="demo.html" class="bg-electric hover:bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold transition-all transform hover:scale-105 text-center">
+                        Start Free Trial
+                    </a>
+                    <button class="border-2 border-white text-white hover:bg-white hover:text-navy px-8 py-4 rounded-lg font-semibold transition-all">
+                        Watch Demo
+                    </button>
+                </div>
+                
+                <div class="flex items-center space-x-8 text-sm text-gray-300">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-emerald rounded-full"></div>
+                        <span>Real-time Analysis</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-electric rounded-full"></div>
+                        <span>99.9% Accuracy</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-amber rounded-full"></div>
+                        <span>Enterprise Ready</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative">
+                <div class="authenticity-ring mx-auto mb-8" style="--progress: 331.2deg;">
+                    <div class="authenticity-score">
+                        <span id="score-counter">92</span>%
+                    </div>
+                </div>
+                
+                <div class="text-center text-white">
+                    <h3 class="text-2xl font-semibold mb-2">Authenticity Score</h3>
+                    <p class="text-gray-300">Your content's alignment with brand voice</p>
+                </div>
+                
+                <div class="absolute -top-4 -right-4 w-24 h-24 bg-emerald rounded-full flex items-center justify-center text-white font-bold animate-pulse">
+                    Live
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold text-navy mb-4">
+                    Advanced AI-Powered Content Compliance
+                </h2>
+                <p class="text-xl text-warm-gray max-w-3xl mx-auto">
+                    Transform your content creation process with intelligent brand voice training, 
+                    real-time analysis, and automated corrections that ensure consistency across all platforms.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-card bg-white rounded-xl p-8 shadow-lg border border-gray-100 scroll-reveal">
+                    <div class="w-16 h-16 bg-electric rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-navy mb-4">Voice Training</h3>
+                    <p class="text-warm-gray leading-relaxed">
+                        Upload your best-performing content and let our AI learn your unique brand voice, 
+                        tone, and terminology to create a comprehensive voice profile.
+                    </p>
+                </div>
+                
+                <div class="feature-card bg-white rounded-xl p-8 shadow-lg border border-gray-100 scroll-reveal">
+                    <div class="w-16 h-16 bg-emerald rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-navy mb-4">Authenticity Scoring</h3>
+                    <p class="text-warm-gray leading-relaxed">
+                        Get instant authenticity scores for any content piece, with detailed breakdowns 
+                        showing exactly how well it aligns with your trained brand voice.
+                    </p>
+                </div>
+                
+                <div class="feature-card bg-white rounded-xl p-8 shadow-lg border border-gray-100 scroll-reveal">
+                    <div class="w-16 h-16 bg-amber rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-navy mb-4">One-Click Corrections</h3>
+                    <p class="text-warm-gray leading-relaxed">
+                        Automatically fix tone deviations, word choice issues, and structural problems 
+                        with intelligent suggestions that maintain your brand's authentic voice.
+                    </p>
+                </div>
+                
+                <div class="feature-card bg-white rounded-xl p-8 shadow-lg border border-gray-100 scroll-reveal">
+                    <div class="w-16 h-16 bg-coral rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-navy mb-4">Platform Profiles</h3>
+                    <p class="text-warm-gray leading-relaxed">
+                        Create optimized voice variations for different platforms - professional for LinkedIn, 
+                        casual for TikTok, and conversion-focused for email marketing.
+                    </p>
+                </div>
+                
+                <div class="feature-card bg-white rounded-xl p-8 shadow-lg border border-gray-100 scroll-reveal">
+                    <div class="w-16 h-16 bg-purple-500 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-navy mb-4">Advanced Analytics</h3>
+                    <p class="text-warm-gray leading-relaxed">
+                        Track content performance, writer productivity, and brand consistency with 
+                        detailed analytics and ROI calculations for your content strategy.
+                    </p>
+                </div>
+                
+                <div class="feature-card bg-white rounded-xl p-8 shadow-lg border border-gray-100 scroll-reveal">
+                    <div class="w-16 h-16 bg-indigo-500 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-navy mb-4">Enterprise Security</h3>
+                    <p class="text-warm-gray leading-relaxed">
+                        Bank-level security with SOC 2 Type II compliance, GDPR compliance, and 
+                        enterprise-grade data protection for your sensitive brand content.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Voice Profiles -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold text-navy mb-4">
+                    Platform-Specific Voice Profiles
+                </h2>
+                <p class="text-xl text-warm-gray max-w-3xl mx-auto">
+                    Optimize your brand voice for every platform with intelligent profile switching 
+                    that maintains consistency while adapting to platform requirements.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="voice-profile active bg-white rounded-xl p-8 shadow-lg cursor-pointer scroll-reveal">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-navy">LinkedIn Voice</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-warm-gray">Professional Tone</span>
+                            <div class="w-24 h-2 bg-gray-200 rounded-full">
+                                <div class="w-20 h-2 bg-blue-600 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-warm-gray">Analytical Depth</span>
+                            <div class="w-24 h-2 bg-gray-200 rounded-full">
+                                <div class="w-22 h-2 bg-blue-600 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-warm-gray">Authoritative Voice</span>
+                            <div class="w-24 h-2 bg-gray-200 rounded-full">
+                                <div class="w-20 h-2 bg-blue-600 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-warm-gray mt-6 text-sm leading-relaxed">
+                        Perfect for B2B content, thought leadership, and professional networking. 
+                        Emphasizes expertise, industry insights, and professional credibility.
+                    </p>
+                </div>
+                
+                <div class="voice-profile bg-white rounded-xl p-8 shadow-lg cursor-pointer scroll-reveal">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-black rounded-lg flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.37 1.31 1.44 2.44 2.79 2.78.89.23 1.87.19 2.74-.15.91-.41 1.67-1.18 2.09-2.07.65-1.41.65-3.03.63-4.57-.02-2.92.01-5.84-.02-8.75-.08-1.4-.54-2.79-1.35-3.94-1.31-1.92-3.58-3.17-5.91-3.21-1.43-.08-2.86.31-4.08 1.03-2.02 1.19-3.44 3.37-3.65 5.71-.02.5-.03 1-.01 1.49.18 1.9 1.12 3.72 2.58 4.96 1.66 1.44 3.98 2.13 6.15 1.72-.02-1.48.04-2.96.04-4.44.99.32 2.15.23 3.02-.37.63-.41 1.11-1.04 1.36-1.75.21-.51.15-1.07.14-1.61-.37-1.31-1.44-2.44-2.79-2.78-.89-.23-1.87-.19-2.74.15-.91.41-1.67 1.18-2.09 2.07-.65 1.41-.65 3.03-.63 4.57.02 2.92-.01 5.84.02 8.75.08 1.4.54 2.79 1.35 3.94 1.31 1.92 3.58 3.17 5.91 3.21 1.43.08 2.86-.31 4.08-1.03 2.02-1.19 3.44-3.37 3.65-5.71.02-.5.03-1 .01-1.49-.18-1.9-1.12-3.72-2.58-4.96-1.66-1.44-3.98-2.13-6.15-1.72z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-navy">TikTok Voice</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-warm-gray">Casual Energy</span>
+                            <div class="w-24 h-2 bg-gray-200 rounded-full">
+                                <div class="w-23 h-2 bg-black rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-warm-gray">Trend Integration</span>
+                            <div class="w-24 h-2 bg-gray-200 rounded-full">
+                                <div class="w-21 h-2 bg-black rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-warm-gray">Jargon-Heavy</span>
+                            <div class="w-24 h-2 bg-gray-200 rounded-full">
+                                <div class="w-19 h-2 bg-black rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-warm-gray mt-6 text-sm leading-relaxed">
+                        Optimized for viral content and youth engagement. Emphasizes trends, 
+                        casual language, and platform-specific cultural references.
+                    </p>
+                </div>
+                
+                <div class="voice-profile bg-white rounded-xl p-8 shadow-lg cursor-pointer scroll-reveal">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-red-500 rounded-lg flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-navy">Email Voice</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-warm-gray">Direct Language</span>
+                            <div class="w-24 h-2 bg-gray-200 rounded-full">
+                                <div class="w-22 h-2 bg-red-500 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-warm-gray">Personal Touch</span>
+                            <div class="w-24 h-2 bg-gray-200 rounded-full">
+                                <div class="w-20 h-2 bg-red-500 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-warm-gray">Conversion Focus</span>
+                            <div class="w-24 h-2 bg-gray-200 rounded-full">
+                                <div class="w-23 h-2 bg-red-500 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-warm-gray mt-6 text-sm leading-relaxed">
+                        High-conversion language for email marketing. Emphasizes personalization, 
+                        clear calls-to-action, and persuasive messaging that drives results.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Dashboard Preview -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="scroll-reveal">
+                    <h2 class="text-4xl font-bold text-navy mb-6">
+                        Real-Time Analytics & Insights
+                    </h2>
+                    <p class="text-xl text-warm-gray mb-8 leading-relaxed">
+                        Monitor content performance, track brand consistency across teams, and 
+                        measure the ROI of your content strategy with comprehensive analytics.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-emerald rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-navy">Content Performance Tracking</h3>
+                                <p class="text-warm-gray">Monitor authenticity scores and engagement metrics</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-electric rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-navy">Team Productivity Metrics</h3>
+                                <p class="text-warm-gray">Track writer performance and content quality</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-amber rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-navy">ROI Calculations</h3>
+                                <p class="text-warm-gray">Measure the business impact of content quality</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="scroll-reveal">
+                    <div class="bg-gray-50 rounded-xl p-8">
+                        <div id="analytics-chart" style="width: 100%; height: 400px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 gradient-mesh">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="scroll-reveal">
+                <h2 class="text-4xl font-bold text-white mb-6">
+                    Ready to Transform Your Content Strategy?
+                </h2>
+                <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+                    Join thousands of brands using VoiceGuard to ensure consistency, 
+                    improve quality, and protect their brand identity across all channels.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="demo.html" class="bg-electric hover:bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold transition-all transform hover:scale-105">
+                        Start Your Free Trial
+                    </a>
+                    <button class="border-2 border-white text-white hover:bg-white hover:text-navy px-8 py-4 rounded-lg font-semibold transition-all">
+                        Schedule Demo
+                    </button>
+                </div>
+                
+                <div class="mt-12 grid grid-cols-3 gap-8 text-center">
+                    <div>
+                        <div class="text-3xl font-bold text-white mb-2">10,000+</div>
+                        <div class="text-gray-300">Content Pieces Analyzed</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-white mb-2">500+</div>
+                        <div class="text-gray-300">Brands Protected</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-white mb-2">99.9%</div>
+                        <div class="text-gray-300">Accuracy Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <img src="resources/voiceguard-logo.png" alt="VoiceGuard" class="w-8 h-8">
+                    <span class="text-xl font-bold text-white">VoiceGuard</span>
+                </div>
+                
+                <div class="text-gray-400 text-sm">
+                    © 2024 VoiceGuard AI. All rights reserved. Protecting brand voices worldwide.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

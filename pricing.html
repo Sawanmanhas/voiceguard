@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceGuard Pricing - AI Brand Voice Compliance Plans</title>
+    <meta name="description" content="Choose the perfect VoiceGuard plan for your content needs. From startups to enterprises, we have scalable pricing for brand voice compliance.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'navy': '#1a2332',
+                        'electric': '#3b82f6',
+                        'emerald': '#10b981',
+                        'warm-gray': '#6b7280',
+                        'coral': '#ef4444',
+                        'amber': '#f59e0b'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .gradient-mesh {
+            background: linear-gradient(135deg, #1a2332 0%, #2d3748 50%, #1a2332 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gradient-mesh::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+            animation: meshFloat 20s ease-in-out infinite;
+        }
+        
+        @keyframes meshFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+        
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .pricing-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pricing-card.featured {
+            border: 2px solid #3b82f6;
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #3b82f6;
+            color: white;
+            text-align: center;
+            padding: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .pricing-card.featured .card-content {
+            margin-top: 40px;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #3b82f6;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: #3b82f6;
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        .calculator-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .feature-row {
+            transition: background-color 0.2s ease;
+        }
+        
+        .feature-row:hover {
+            background-color: #f8fafc;
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-morphism">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <img src="resources/voiceguard-logo.png" alt="VoiceGuard" class="w-10 h-10">
+                    <span class="text-xl font-bold text-white">VoiceGuard</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link text-white hover:text-electric">Home</a>
+                    <a href="demo.html" class="nav-link text-white hover:text-electric">Demo</a>
+                    <a href="pricing.html" class="nav-link text-white hover:text-electric active">Pricing</a>
+                    <a href="about.html" class="nav-link text-white hover:text-electric">About</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="text-white hover:text-electric transition-colors">Login</button>
+                    <button class="bg-electric hover:bg-blue-600 text-white px-6 py-2 rounded-lg transition-colors">
+                        Start Free Trial
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Pricing Header -->
+    <section class="gradient-mesh pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h1 class="text-4xl lg:text-5xl font-bold text-white mb-4">
+                Choose Your VoiceGuard Plan
+            </h1>
+            <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
+                Scale your content compliance with flexible pricing designed for teams of all sizes. 
+                From startups to enterprises, we have the perfect plan for your brand voice needs.
+            </p>
+            
+            <!-- Billing Toggle -->
+            <div class="flex items-center justify-center space-x-4 mb-8">
+                <span class="text-white">Monthly</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="billing-toggle">
+                    <span class="slider"></span>
+                </label>
+                <span class="text-white">Annual</span>
+                <span class="bg-emerald text-white px-3 py-1 rounded-full text-sm font-medium">Save 20%</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Cards -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Starter Plan -->
+                <div class="pricing-card bg-white rounded-xl shadow-lg p-8 scroll-reveal">
+                    <div class="card-content">
+                        <div class="text-center mb-8">
+                            <h3 class="text-2xl font-bold text-navy mb-2">Starter</h3>
+                            <p class="text-warm-gray mb-6">Perfect for individual creators and small teams</p>
+                            <div class="mb-6">
+                                <span class="text-4xl font-bold text-navy" data-monthly="29" data-annual="23">$29</span>
+                                <span class="text-warm-gray">/month</span>
+                            </div>
+                            <a href="#" class="block w-full bg-gray-100 hover:bg-gray-200 text-navy py-3 rounded-lg font-semibold transition-colors">
+                                Start Free Trial
+                            </a>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-warm-gray">Up to 10,000 words/month</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-warm-gray">1 Brand Voice Profile</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-warm-gray">Basic Authenticity Scoring</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-warm-gray">Email Support</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-warm-gray">Community Access</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Professional Plan -->
+                <div class="pricing-card featured bg-white rounded-xl shadow-lg p-8 scroll-reveal">
+                    <div class="card-content">
+                        <div class="text-center mb-8">
+                            <h3 class="text-2xl font-bold text-navy mb-2">Professional</h3>
+                            <p class="text-warm-gray mb-6">Ideal for growing teams and agencies</p>
+                            <div class="mb-6">
+                                <span class="text-4xl font-bold text-navy" data-monthly="99" data-annual="79">$99</span>
+                                <span class="text-warm-gray">/month per user</span>
+                            </div>
+                            <a href="#" class="block w-full bg-electric hover:bg-blue-600 text-white py-3 rounded-lg font-semibold transition-colors">
+                                Start Free Trial
+                            </a>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-warm-gray">Up to 100,000 words/month</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-warm-gray">5 Brand Voice Profiles</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-warm-gray">Advanced Analytics</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-warm-gray">Team Collaboration</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-warm-gray">Priority Support</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-warm-gray">API Access</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Enterprise Plan -->
+                <div class="pricing-card bg-white rounded-xl shadow-lg p-8 scroll-reveal">
+                    <div class="card-content">
+                        <div class="text-center mb-8">
+                            <h3 class="text-2xl font-bold text-navy mb-2">Enterprise</h3>
+                            <p class="text-warm-gray mb-6">For large organizations with advanced needs</p>
+                            <div class="mb-6">
+                                <span class="text-4xl font-bold text-navy">Custom</span>
+                            </div>
+                            <a href="#" class="block w-full bg-gray-100 hover:bg-gray-200 text-navy py-3 rounded-lg font-semibold transition-colors">
+                                Contact Sales
+                            </a>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-warm-gray">Unlimited words/month</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-warm-gray">Unlimited Voice Profiles</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-warm-gray">Advanced Security</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-warm-gray">Custom Integrations</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-warm-gray">Dedicated Support</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-warm-gray">SLA Guarantee</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Calculator -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="text-3xl font-bold text-navy mb-4">Calculate Your Investment</h2>
+                <p class="text-lg text-warm-gray">
+                    Use our calculator to estimate your monthly cost based on usage and team size.
+                </p>
+            </div>
+            
+            <div class="calculator-card rounded-xl p-8 scroll-reveal">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-warm-gray mb-3">Monthly Word Count</label>
+                            <input 
+                                type="range" 
+                                id="word-count-slider" 
+                                min="10000" 
+                                max="100000" 
+                                value="50000" 
+                                step="10000"
+                                class="w-full"
+                            >
+                            <div class="flex justify-between text-sm text-warm-gray mt-2">
+                                <span>10K</span>
+                                <span id="word-count-display">50K</span>
+                                <span>100K+</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-warm-gray mb-3">Number of Users</label>
+                            <input 
+                                type="range" 
+                                id="user-count-slider" 
+                                min="1" 
+                                max="20" 
+                                value="5" 
+                                class="w-full"
+                            >
+                            <div class="flex justify-between text-sm text-warm-gray mt-2">
+                                <span>1</span>
+                                <span id="user-count-display">5</span>
+                                <span>20+</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-warm-gray mb-3">Brand Voice Profiles</label>
+                            <input 
+                                type="range" 
+                                id="profile-count-slider" 
+                                min="1" 
+                                max="10" 
+                                value="3" 
+                                class="w-full"
+                            >
+                            <div class="flex justify-between text-sm text-warm-gray mt-2">
+                                <span>1</span>
+                                <span id="profile-count-display">3</span>
+                                <span>10+</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-center">
+                        <div class="text-center bg-white rounded-xl p-8 shadow-lg">
+                            <div class="text-warm-gray mb-2">Estimated Monthly Cost</div>
+                            <div class="text-4xl font-bold text-navy mb-4" id="calculated-price">$495</div>
+                            <div class="text-sm text-warm-gray mb-6">Professional Plan</div>
+                            <a href="#" class="bg-electric hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                                Start Free Trial
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Comparison -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="text-3xl font-bold text-navy mb-4">Feature Comparison</h2>
+                <p class="text-lg text-warm-gray">
+                    Compare all features across our pricing plans to find the perfect fit.
+                </p>
+            </div>
+            
+            <div class="overflow-x-auto scroll-reveal">
+                <table class="w-full bg-white rounded-xl shadow-lg overflow-hidden">
+                    <thead class="bg-navy text-white">
+                        <tr>
+                            <th class="text-left py-4 px-6 font-semibold">Features</th>
+                            <th class="text-center py-4 px-6 font-semibold">Starter</th>
+                            <th class="text-center py-4 px-6 font-semibold">Professional</th>
+                            <th class="text-center py-4 px-6 font-semibold">Enterprise</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="feature-row">
+                            <td class="py-4 px-6 font-medium text-navy">AI Voice Training</td>
+                            <td class="py-4 px-6 text-center">
+                                <svg class="w-5 h-5 text-emerald mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                            <td class="py-4 px-6 text-center">
+                                <svg class="w-5 h-5 text-emerald mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                            <td class="py-4 px-6 text-center">
+                                <svg class="w-5 h-5 text-emerald mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                        </tr>
+                        <tr class="feature-row">
+                            <td class="py-4 px-6 font-medium text-navy">Real-time Analysis</td>
+                            <td class="py-4 px-6 text-center">
+                                <svg class="w-5 h-5 text-emerald mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                            <td class="py-4 px-6 text-center">
+                                <svg class="w-5 h-5 text-emerald mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                            <td class="py-4 px-6 text-center">
+                                <svg class="w-5 h-5 text-emerald mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                        </tr>
+                        <tr class="feature-row">
+                            <td class="py-4 px-6 font-medium text-navy">One-click Corrections</td>
+                            <td class="py-4 px-6 text-center">
+                                <svg class="w-5 h-5 text-emerald mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                            <td class="py-4 px-6 text-center">
+                                <svg class="w-5 h-5 text-emerald mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                            <td class="py-4 px-6 text-center">
+                                <svg class="w-5 h-5 text-emerald mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                        </tr>
+                        <tr class="feature-row detailed-feature" style="display: none;">
+                            <td class="py-4 px-6 text-warm-gray">Advanced Security</td>
+                            <td class="py-4 px-6 text-center">-</td>
+                            <td class="py-4 px-6 text-center">-</td>
+                            <td class="py-4 px-6 text-center">
+                                <svg class="w-5 h-5 text-emerald mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                        </tr>
+                        <tr class="feature-row detailed-feature" style="display: none;">
+                            <td class="py-4 px-6 text-warm-gray">Custom Integrations</td>
+                            <td class="py-4 px-6 text-center">-</td>
+                            <td class="py-4 px-6 text-center">-</td>
+                            <td class="py-4 px-6 text-center">
+                                <svg class="w-5 h-5 text-emerald mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="mt-6 text-center">
+                    <label class="flex items-center justify-center space-x-3 cursor-pointer">
+                        <input type="checkbox" id="comparison-toggle" class="text-electric">
+                        <span class="text-warm-gray">Show detailed features</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="text-3xl font-bold text-navy mb-4">Frequently Asked Questions</h2>
+                <p class="text-lg text-warm-gray">
+                    Get answers to common questions about VoiceGuard pricing and features.
+                </p>
+            </div>
+            
+            <div class="space-y-6 scroll-reveal">
+                <div class="bg-white rounded-xl p-6 shadow-sm">
+                    <button class="faq-question w-full text-left flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-navy">Can I change my plan anytime?</h3>
+                        <svg class="w-5 h-5 text-warm-gray transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer hidden mt-4 text-warm-gray">
+                        Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately, and we'll prorate any billing differences.
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-sm">
+                    <button class="faq-question w-full text-left flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-navy">Is there a free trial?</h3>
+                        <svg class="w-5 h-5 text-warm-gray transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer hidden mt-4 text-warm-gray">
+                        Yes, we offer a 14-day free trial for all plans. No credit card required to start your trial, and you can cancel anytime.
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-sm">
+                    <button class="faq-question w-full text-left flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-navy">What happens if I exceed my word limit?</h3>
+                        <svg class="w-5 h-5 text-warm-gray transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer hidden mt-4 text-warm-gray">
+                        We'll notify you when you approach your limit. You can purchase additional word credits or upgrade your plan for seamless service.
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-sm">
+                    <button class="faq-question w-full text-left flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-navy">Do you offer custom enterprise solutions?</h3>
+                        <svg class="w-5 h-5 text-warm-gray transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer hidden mt-4 text-warm-gray">
+                        Absolutely! Our Enterprise plan includes custom integrations, advanced security, dedicated support, and tailored solutions for your specific needs.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 gradient-mesh">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold text-white mb-6">
+                Ready to Protect Your Brand Voice?
+            </h2>
+            <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+                Join thousands of brands using VoiceGuard to ensure consistency, 
+                improve quality, and protect their brand identity across all channels.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="demo.html" class="bg-electric hover:bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold transition-all transform hover:scale-105">
+                    Start Your Free Trial
+                </a>
+                <button class="border-2 border-white text-white hover:bg-white hover:text-navy px-8 py-4 rounded-lg font-semibold transition-all">
+                    Schedule Demo Call
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <img src="resources/voiceguard-logo.png" alt="VoiceGuard" class="w-8 h-8">
+                    <span class="text-xl font-bold text-white">VoiceGuard</span>
+                </div>
+                
+                <div class="text-gray-400 text-sm">
+                    © 2024 VoiceGuard AI. All rights reserved. Protecting brand voices worldwide.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Pricing page specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            initPricingFeatures();
+        });
+        
+        function initPricingFeatures() {
+            initBillingToggle();
+            initPricingCalculator();
+            initFAQ();
+        }
+        
+        function initBillingToggle() {
+            const billingToggle = document.getElementById('billing-toggle');
+            const priceElements = document.querySelectorAll('[data-monthly]');
+            
+            billingToggle.addEventListener('change', function() {
+                const isAnnual = this.checked;
+                
+                priceElements.forEach(element => {
+                    const monthlyPrice = parseInt(element.getAttribute('data-monthly'));
+                    const annualPrice = parseInt(element.getAttribute('data-annual'));
+                    
+                    if (isAnnual && annualPrice) {
+                        element.textContent = `$${annualPrice}`;
+                    } else {
+                        element.textContent = `$${monthlyPrice}`;
+                    }
+                });
+            });
+        }
+        
+        function initPricingCalculator() {
+            const wordCountSlider = document.getElementById('word-count-slider');
+            const userCountSlider = document.getElementById('user-count-slider');
+            const profileCountSlider = document.getElementById('profile-count-slider');
+            
+            const wordCountDisplay = document.getElementById('word-count-display');
+            const userCountDisplay = document.getElementById('user-count-display');
+            const profileCountDisplay = document.getElementById('profile-count-display');
+            
+            function updateCalculator() {
+                const wordCount = parseInt(wordCountSlider.value);
+                const userCount = parseInt(userCountSlider.value);
+                const profileCount = parseInt(profileCountSlider.value);
+                
+                // Update displays
+                wordCountDisplay.textContent = wordCount >= 100000 ? '100K+' : `${wordCount/1000}K`;
+                userCountDisplay.textContent = userCount;
+                profileCountDisplay.textContent = profileCount;
+                
+                // Calculate price (Professional plan: $99/user/month base, adjusted for usage)
+                let basePrice = 99;
+                let wordMultiplier = Math.max(1, wordCount / 25000);
+                let profileMultiplier = Math.max(1, profileCount / 3);
+                
+                const totalPrice = Math.floor(basePrice * userCount * wordMultiplier * profileMultiplier / 10);
+                
+                document.getElementById('calculated-price').textContent = `$${totalPrice}/month`;
+            }
+            
+            wordCountSlider.addEventListener('input', updateCalculator);
+            userCountSlider.addEventListener('input', updateCalculator);
+            profileCountSlider.addEventListener('input', updateCalculator);
+            
+            // Initialize
+            updateCalculator();
+        }
+        
+        function initFAQ() {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const icon = this.querySelector('svg');
+                    
+                    // Toggle answer visibility
+                    answer.classList.toggle('hidden');
+                    
+                    // Rotate icon
+                    if (answer.classList.contains('hidden')) {
+                        icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
